@@ -116,7 +116,7 @@ The runner already has the code, so package it there and copy it to the server w
   run: ssh user@server "curl -fsSL https://raw.githubusercontent.com/massyn/flask-deploy/main/deploy.sh | sudo bash -s -- --slug kickstand --domain kickstand.example.com --source /tmp/kickstand.tar.gz"
 ```
 
-`git archive` includes committed files only, so `.git`, `venv/` and `.env` stay out of the archive. On each deploy, everything in `/opt/<slug>/` except `venv/` and `.env` is replaced by the archive's contents, so files deleted from the repo are removed from the server too. An app first deployed with `--repo` can switch to `--source` at any time; its git clone is cleared on the first `--source` deploy.
+`git archive` includes committed files only, so `.git`, `.venv/` and `.env` stay out of the archive. On each deploy, everything in `/opt/<slug>/` except `.venv/` and `.env` is replaced by the archive's contents, so files deleted from the repo are removed from the server too. An app first deployed with `--repo` can switch to `--source` at any time; its git clone is cleared on the first `--source` deploy.
 
 ## Private repositories with `--repo`
 
@@ -278,7 +278,7 @@ These are written into `/opt/<slug>/` on every deploy. Do not commit them:
 | File | Description |
 |------|-------------|
 | `gunicorn_config.py` | Gunicorn settings — overwritten on each run |
-| `venv/` | Python virtual environment — rebuilt if missing |
+| `.venv/` | Python virtual environment — rebuilt if missing (an old `venv/` is removed on deploy) |
 
 Add both to `.gitignore`.
 
@@ -289,7 +289,7 @@ my-app/
 ├── run.py              # Entry point — exposes `app`
 ├── requirements.txt    # Must include gunicorn
 ├── .env                # Secrets — do not commit
-├── .gitignore          # Exclude venv/, gunicorn_config.py, .env
+├── .gitignore          # Exclude .venv/, gunicorn_config.py, .env
 ├── static/             # Static assets (optional)
 └── templates/          # Jinja2 HTML templates
     └── base.html       # Base layout — all pages extend this
@@ -306,9 +306,9 @@ my-app/
 ## Local development
 
 ```bash
-python -m venv venv
-source venv/bin/activate   # Linux/macOS
-venv\Scripts\activate      # Windows
+python -m venv .venv
+source .venv/bin/activate   # Linux/macOS
+.venv\Scripts\activate      # Windows
 pip install -r requirements.txt
 python ./run.py
 ```

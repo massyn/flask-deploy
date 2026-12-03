@@ -65,7 +65,7 @@ done
 APP_DIR="/opt/${SLUG}"
 DATA_DIR="/data/${SLUG}"
 LOG_DIR="/var/log/${SLUG}"
-VENV="${APP_DIR}/venv"
+VENV="${APP_DIR}/.venv"
 
 # ============================================================
 # Dry-run mode — validate repo, no server changes
@@ -256,8 +256,8 @@ if [[ -n "$SOURCE" ]]; then
         exit 1
     fi
     sudo mkdir -p "$APP_DIR"
-    # Replace the app files but keep the venv and .env (this also clears out an earlier git clone).
-    sudo find "$APP_DIR" -mindepth 1 -maxdepth 1 ! -name venv ! -name .env -exec rm -rf {} +
+    # Replace the app files but keep .venv and .env (this also clears out an earlier git clone).
+    sudo find "$APP_DIR" -mindepth 1 -maxdepth 1 ! -name .venv ! -name .env -exec rm -rf {} +
     sudo cp -a "${STAGE}/." "${APP_DIR}/"
     rm -rf "$STAGE"
     sudo rm -f "$SOURCE"
@@ -294,6 +294,9 @@ fi
 # ============================================================
 # Python venv and dependencies
 # ============================================================
+
+# Apps deployed before the move to .venv/ still hold venv/; drop it, the environment is rebuilt below.
+[[ -d "${APP_DIR}/venv" ]] && sudo rm -rf "${APP_DIR}/venv"
 
 if [[ ! -f "${VENV}/bin/pip" ]]; then
     [[ -d "$VENV" ]] && sudo rm -rf "$VENV"

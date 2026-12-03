@@ -52,7 +52,7 @@ Must be at the repository root. Must include `gunicorn`.
 
 ### `.gitignore`
 
-Must exclude at minimum: `venv/`, `gunicorn_config.py`, `.env_dev`, `.env`.
+Must exclude at minimum: `.venv/`, `gunicorn_config.py`, `.env_dev`, `.env`.
 
 - `.env_dev` is a local developer override — git-ignored so the prod server never picks up dev behaviour.
 - `.env` is git-ignored. In production it is generated at deploy time by GitHub Actions and `scp`'d to
@@ -433,7 +433,7 @@ my-app/
   .env                    # Production secrets — git-ignored; generated at deploy time by GitHub Actions
   .env_dev                # Local dev overrides — git-ignored; takes priority over .env
   .env.example            # Committed; documents all required vars
-  .gitignore              # Must exclude venv/, gunicorn_config.py, .env_dev
+  .gitignore              # Must exclude .venv/, gunicorn_config.py, .env_dev
   static/
   templates/
     base.html             # Base layout; all pages extend this
@@ -836,9 +836,9 @@ VERSION=1.0.0
 ## Local development
 
 ```bash
-python -m venv venv
-source venv/bin/activate   # Linux/macOS
-venv\Scripts\activate      # Windows
+python -m venv .venv
+source .venv/bin/activate   # Linux/macOS
+.venv\Scripts\activate      # Windows
 pip install -r requirements.txt
 python ./run.py
 ```
