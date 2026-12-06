@@ -6,6 +6,6 @@ WTForms==3.3.2
 Flask-Limiter==4.1.1
 python-dotenv==1.2.2
 authlib==1.9.11
-requests==2.33.0
+requests==2.34.2
 psycopg[binary]==3.3.9
 webauthn==3.0.1
